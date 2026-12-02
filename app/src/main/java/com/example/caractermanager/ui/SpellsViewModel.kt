@@ -1,17 +1,26 @@
 package com.example.caractermanager.ui
 
+import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.room.Room
 import com.example.caractermanager.datos.ApiService
+import com.example.caractermanager.datos.PersonajesDatabase
 import com.example.caractermanager.datos.objetos.Spell
 import kotlinx.coroutines.launch
+import kotlin.jvm.java
 
-class SpellsViewModel : ViewModel() {
+class SpellsViewModel(application: Application) : AndroidViewModel(application) {
     private val api = ApiService.create()
+    private val spellDao = Room.databaseBuilder(
+        application,
+        PersonajesDatabase::class.java,
+        "personajes.db"
+    ).build().spellDao()
     private var iniciat = false
 
     var spells by mutableStateOf(emptyList<Spell>())
@@ -28,9 +37,25 @@ class SpellsViewModel : ViewModel() {
     fun iniciar() {
         if (iniciat) return
         iniciat = true
-        carregarSpells()
+        carregarSpellsGuardados()
     }
 
+    private fun carregarSpellsGuardados() {
+        viewModelScope.launch {
+            carregant = true
+            missatgeError = null
+
+            try {
+                spells = spellDao.leerTodos()
+            } catch (e: Exception) {
+                missatgeError = "No se han podido leer los hechizos guardados."
+            } finally {
+                carregant = false
+            }
+
+            if (spells.isEmpty()) carregarSpells()
+        }
+    }
     fun carregarSpells() {
         viewModelScope.launch {
             carregant = true

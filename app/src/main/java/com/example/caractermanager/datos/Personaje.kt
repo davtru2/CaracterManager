@@ -1,11 +1,14 @@
 package com.example.caractermanager.datos
 
+import androidx.room3.Entity
+import androidx.room3.PrimaryKey
 import com.example.caractermanager.datos.objetos.Spell
 import kotlinx.serialization.Serializable
 
+@Entity(tableName = "personajes")
 @Serializable
 data class Personaje(
-    val nombre: String,
+    @PrimaryKey val nombre: String,
     val clase: String,
     val nivel: Int,
 

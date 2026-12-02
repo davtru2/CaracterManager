@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
@@ -18,6 +19,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -27,15 +29,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.caractermanager.datos.objetos.Spell
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetallePersonaje(modifier: Modifier = Modifier) {
+
+    val spellViewModel: SpellsViewModel = viewModel()
+
+    LaunchedEffect(spellViewModel) {
+        spellViewModel.iniciar()
+    }
+
     var vidaMax by remember { mutableIntStateOf(20) }
     var vidaActual by remember { mutableIntStateOf(20) }
     var vidaExtra by remember { mutableIntStateOf(0) }
+
+    if (spellViewModel.listaSpellsAbierta) {
+        ListaSpells(
+            spellViewModel,
+            modifier,
+            onAnadir = { spell -> spellViewModel.anadirSpell(spell) })
+        return
+    }
 
     Column(
         modifier = modifier
@@ -192,7 +212,11 @@ fun DetallePersonaje(modifier: Modifier = Modifier) {
         }
 
         //SKILLS
-        Column(Modifier.padding(top = 8.dp).border(2.dp, Color.Black)) {
+        Column(
+            Modifier
+                .padding(top = 8.dp)
+                .border(2.dp, Color.Black)
+        ) {
             Text(
                 "Skills",
                 fontSize = 20.sp,
@@ -262,15 +286,32 @@ fun DetallePersonaje(modifier: Modifier = Modifier) {
         }
 
         //HECHIZOS
-        Text(
-            "Spells",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            textAlign = TextAlign.Center
-        )
+        Row {
+            Text(
+                "Spells",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
+                    .weight(2f),
+                textAlign = TextAlign.Center
+            )
+            Button(
+                onClick = { spellViewModel.abrirLista() }, modifier = Modifier.weight(1f)
+            ) { Text("+") }
+        }
+        if (spellViewModel.spellsPersonaje.isEmpty()) {
+            Text(
+                "No tienes hechizos",
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center
+            )
+        } else {
+            spellViewModel.spellsPersonaje.forEach { spell ->
+                BoxSpell(spell)
+            }
+        }
 
         //EQUIPAMIENTO
         Text(
@@ -316,5 +357,40 @@ fun SubSkills(valor: String, nombre: String) {
         Text(
             text = nombre, fontSize = 18.sp, modifier = Modifier.weight(5f)
         )
+    }
+}
+
+@Composable
+fun BoxSpell(spell: Spell) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .background(Color.LightGray, RoundedCornerShape(16.dp))
+            .padding(12.dp)
+    ) {
+        Column() {
+            Row {
+                Text(spell.name, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text(
+                    "Lvl: ${spell.level}",
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Row {
+                Text(
+                    "School: ${spell.school.name}",
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    "Range: ${spell.range}",
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Text(spell.description, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        }
     }
 }

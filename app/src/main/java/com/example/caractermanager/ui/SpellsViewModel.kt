@@ -1,6 +1,7 @@
 package com.example.caractermanager.ui
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -18,6 +19,10 @@ class SpellsViewModel : ViewModel() {
     var carregant by mutableStateOf(true)
         private set
     var missatgeError by mutableStateOf<String?>(null)
+        private set
+    var listaSpellsAbierta by mutableStateOf(false)
+        private set
+    var spellsPersonaje = mutableStateListOf<Spell>()
         private set
 
     fun iniciar() {
@@ -45,5 +50,16 @@ class SpellsViewModel : ViewModel() {
                 carregant = false
             }
         }
+    }
+
+    fun abrirLista() {
+        listaSpellsAbierta = true
+    }
+    fun cerrarLista() {
+        listaSpellsAbierta = false
+    }
+
+    fun anadirSpell(spell: Spell) {
+        spellsPersonaje += spell
     }
 }

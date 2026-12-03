@@ -23,11 +23,6 @@ class PersonajesViewModel : ViewModel() {
         seleccionado = personaje
     }
 
-    fun volver() {
-        creando = false
-        seleccionado = null
-    }
-
     fun crear(nombre: String, clase: String, nivel: Int, vidaMax: Int, ac: Int, stats: List<Int>) {
         personajes += Personaje(
             nombre = nombre,

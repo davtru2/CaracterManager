@@ -438,18 +438,16 @@ fun BoxSpell(spell: Spell) {
 }
 
 fun calcularBonus(stat: Int): Int {
-    return when {
-        stat <= 1 -> -5
-        stat <= 3 -> -4
-        stat <= 5 -> -3
-        stat <= 7 -> -2
-        stat <= 9 -> -1
-        stat <= 11 -> 0
-        stat <= 13 -> 1
-        stat <= 15 -> 2
-        stat <= 17 -> 3
-        stat <= 19 -> 4
-        stat <= 21 -> 5
-        else -> 10
-    }
+    if (stat <= 1) return -5
+    if (stat <= 3) return -4
+    if (stat <= 5) return -3
+    if (stat <= 7) return -2
+    if (stat <= 9) return -1
+    if (stat <= 11) return 0
+    if (stat <= 13) return 1
+    if (stat <= 15) return 2
+    if (stat <= 17) return 3
+    if (stat <= 19) return 4
+    if (stat <= 21) return 5
+    return 10
 }

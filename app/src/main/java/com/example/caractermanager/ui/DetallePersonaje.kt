@@ -47,11 +47,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.caractermanager.R
+import com.example.caractermanager.datos.Personaje
 import com.example.caractermanager.datos.objetos.Spell
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetallePersonaje(modifier: Modifier = Modifier) {
+fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
 
     val spellViewModel: SpellsViewModel = viewModel()
     val configuracionViewModel: SettingViewModel = viewModel()
@@ -67,9 +68,9 @@ fun DetallePersonaje(modifier: Modifier = Modifier) {
     }
     val colors = if (temaOscuro) darkColorScheme() else lightColorScheme()
 
-    var vidaMax by remember { mutableIntStateOf(20) }
-    var vidaActual by remember { mutableIntStateOf(20) }
-    var vidaExtra by remember { mutableIntStateOf(0) }
+    var vidaMax by remember { mutableIntStateOf(personaje.vidaMax) }
+    var vidaActual by remember { mutableIntStateOf(personaje.vidaActual) }
+    var vidaExtra by remember { mutableIntStateOf(personaje.vidaExtra) }
 
     val pantallaAncha = LocalConfiguration.current.screenWidthDp >= 600
 
@@ -94,7 +95,7 @@ fun DetallePersonaje(modifier: Modifier = Modifier) {
                             .padding(8.dp)
                     ) {
                         CenterAlignedTopAppBar(
-                            title = { Text("NOMBRE") },
+                            title = { Text(personaje.nombre) },
                             modifier = modifier.border(2.dp, borde),
                             windowInsets = WindowInsets(0.dp),
                             colors = TopAppBarDefaults.topAppBarColors(
@@ -186,7 +187,11 @@ fun DetallePersonaje(modifier: Modifier = Modifier) {
                                 }
                             }
                             Row {
-                                listOf("12", "-1", "30").forEach {
+                                listOf(
+                                    personaje.ac.toString(),
+                                    personaje.initiative.toString(),
+                                    personaje.speed.toString()
+                                ).forEach {
                                     Text(
                                         text = it,
                                         textAlign = TextAlign.Center,
@@ -201,9 +206,9 @@ fun DetallePersonaje(modifier: Modifier = Modifier) {
                             Row(Modifier.padding(8.dp)) {}
 
                             Row {
-                                listOf("STR", "DEX", "CON", "INT", "WIS", "CHA").forEach {
+                                personaje.stats.forEach {
                                     Text(
-                                        text = it,
+                                        text = it.toString(),
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier
                                             .weight(1f)
@@ -338,36 +343,6 @@ fun DetallePersonaje(modifier: Modifier = Modifier) {
                                 BoxSpell(spell)
                             }
                         }
-
-//                    Text(
-//                        "Equipment",
-//                        fontSize = 20.sp,
-//                        fontWeight = FontWeight.Bold,
-//                        modifier = Modifier
-//                            .fillMaxWidth()
-//                            .padding(8.dp),
-//                        textAlign = TextAlign.Center
-//                    )
-//
-//                    Text(
-//                        "Inventory",
-//                        fontSize = 20.sp,
-//                        fontWeight = FontWeight.Bold,
-//                        modifier = Modifier
-//                            .fillMaxWidth()
-//                            .padding(8.dp),
-//                        textAlign = TextAlign.Center
-//                    )
-//
-//                    Text(
-//                        "Proficiencies",
-//                        fontSize = 20.sp,
-//                        fontWeight = FontWeight.Bold,
-//                        modifier = Modifier
-//                            .fillMaxWidth()
-//                            .padding(8.dp),
-//                        textAlign = TextAlign.Center
-//                    )
 
                         FloatingActionButton(onClick = { configuracionViewModel.abrirConfiguracion() }) {
                             Icon(

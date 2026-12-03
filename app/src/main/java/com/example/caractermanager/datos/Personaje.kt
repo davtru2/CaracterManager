@@ -20,7 +20,4 @@ data class Personaje(
     val stats: List<Int>,
     val skills: List<String>,
     val spells: List<Spell>,
-    val equipment: List<String>,
-    val inventory: List<String>,
-    val proficiencies: List<String>
 )

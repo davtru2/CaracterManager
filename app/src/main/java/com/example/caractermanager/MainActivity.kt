@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             CaracterManagerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    DetallePersonaje(modifier = Modifier.padding(innerPadding))
+                    ListaPersonajes(modifier = Modifier.padding(innerPadding))
                 }
             }
         }

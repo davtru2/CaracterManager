@@ -449,5 +449,5 @@ fun calcularBonus(stat: Int): Int {
     if (stat <= 17) return 3
     if (stat <= 19) return 4
     if (stat <= 21) return 5
-    return 10
+    return 0
 }

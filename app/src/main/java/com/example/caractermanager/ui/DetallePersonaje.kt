@@ -74,6 +74,15 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
 
     val pantallaAncha = LocalConfiguration.current.screenWidthDp >= 600
 
+    val bonus = listOf(
+        calcularBonus(personaje.stats[0]),
+        calcularBonus(personaje.stats[1]),
+        calcularBonus(personaje.stats[2]),
+        calcularBonus(personaje.stats[3]),
+        calcularBonus(personaje.stats[4]),
+        calcularBonus(personaje.stats[5])
+    )
+
     MaterialTheme(colorScheme = colors) {
         Surface(color = MaterialTheme.colorScheme.background) {
 
@@ -189,7 +198,7 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                             Row {
                                 listOf(
                                     personaje.ac.toString(),
-                                    personaje.initiative.toString(),
+                                    (bonus[1] + personaje.initiative).toString(),
                                     personaje.speed.toString()
                                 ).forEach {
                                     Text(
@@ -206,6 +215,18 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                             Row(Modifier.padding(8.dp)) {}
 
                             Row {
+                                listOf("STR", "DEX", "CON", "INT", "WIS", "CHA").forEach {
+                                    Text(
+                                        text = it,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .border(2.dp, borde)
+                                            .padding(8.dp)
+                                    )
+                                }
+                            }
+                            Row {
                                 personaje.stats.forEach {
                                     Text(
                                         text = it.toString(),
@@ -218,21 +239,9 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                                 }
                             }
                             Row {
-                                listOf("12", "12", "12", "12", "12", "12").forEach {
+                                bonus.forEach {
                                     Text(
-                                        text = it,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .border(2.dp, borde)
-                                            .padding(8.dp)
-                                    )
-                                }
-                            }
-                            Row {
-                                listOf("1", "1", "1", "1", "1", "1").forEach {
-                                    Text(
-                                        text = it,
+                                        text = it.toString(),
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier
                                             .weight(1f)
@@ -265,7 +274,7 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.padding(8.dp)
                                     )
-                                    SubSkills("+2", "Athletics")
+                                    SubSkills(bonus[0].toString(), "Athletics")
 
                                     Text(
                                         text = "Dexterity",
@@ -273,9 +282,9 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.padding(8.dp)
                                     )
-                                    SubSkills("+2", "Acrobatics")
-                                    SubSkills("+2", "Sleight of Hand")
-                                    SubSkills("+2", "Stealth")
+                                    SubSkills(bonus[1].toString(), "Acrobatics")
+                                    SubSkills(bonus[1].toString(), "Sleight of Hand")
+                                    SubSkills(bonus[1].toString(), "Stealth")
 
                                     Text(
                                         text = "Charisma",
@@ -283,10 +292,10 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.padding(8.dp)
                                     )
-                                    SubSkills("+2", "Deception")
-                                    SubSkills("+2", "Intimidation")
-                                    SubSkills("+2", "Performance")
-                                    SubSkills("+2", "Persuasion")
+                                    SubSkills(bonus[5].toString(), "Deception")
+                                    SubSkills(bonus[5].toString(), "Intimidation")
+                                    SubSkills(bonus[5].toString(), "Performance")
+                                    SubSkills(bonus[5].toString(), "Persuasion")
                                 }
                                 Column(Modifier.weight(1f)) {
                                     Text(
@@ -295,11 +304,11 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.padding(8.dp)
                                     )
-                                    SubSkills("+2", "Arcana")
-                                    SubSkills("+2", "History")
-                                    SubSkills("+2", "Investigation")
-                                    SubSkills("+2", "Nature")
-                                    SubSkills("+2", "Religion")
+                                    SubSkills(bonus[3].toString(), "Arcana")
+                                    SubSkills(bonus[3].toString(), "History")
+                                    SubSkills(bonus[3].toString(), "Investigation")
+                                    SubSkills(bonus[3].toString(), "Nature")
+                                    SubSkills(bonus[3].toString(), "Religion")
 
                                     Text(
                                         text = "Wisdom",
@@ -307,11 +316,11 @@ fun DetallePersonaje(personaje: Personaje, modifier: Modifier = Modifier) {
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.padding(8.dp)
                                     )
-                                    SubSkills("+2", "Animal Handling")
-                                    SubSkills("+2", "Insight")
-                                    SubSkills("+2", "Medicine")
-                                    SubSkills("+2", "Perception")
-                                    SubSkills("+2", "Survival")
+                                    SubSkills(bonus[4].toString(), "Animal Handling")
+                                    SubSkills(bonus[4].toString(), "Insight")
+                                    SubSkills(bonus[4].toString(), "Medicine")
+                                    SubSkills(bonus[4].toString(), "Perception")
+                                    SubSkills(bonus[4].toString(), "Survival")
                                 }
                             }
                         }
@@ -425,5 +434,22 @@ fun BoxSpell(spell: Spell) {
             }
             Text(spell.description, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
+    }
+}
+
+fun calcularBonus(stat: Int): Int {
+    return when {
+        stat <= 1 -> -5
+        stat <= 3 -> -4
+        stat <= 5 -> -3
+        stat <= 7 -> -2
+        stat <= 9 -> -1
+        stat <= 11 -> 0
+        stat <= 13 -> 1
+        stat <= 15 -> 2
+        stat <= 17 -> 3
+        stat <= 19 -> 4
+        stat <= 21 -> 5
+        else -> 10
     }
 }

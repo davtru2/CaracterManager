@@ -28,7 +28,7 @@ class PersonajesViewModel : ViewModel() {
         seleccionado = null
     }
 
-    fun crear(nombre: String, clase: String, nivel: Int, vidaMax: Int, ac: Int) {
+    fun crear(nombre: String, clase: String, nivel: Int, vidaMax: Int, ac: Int, stats: List<Int>) {
         personajes += Personaje(
             nombre = nombre,
             clase = clase,
@@ -37,7 +37,7 @@ class PersonajesViewModel : ViewModel() {
             vidaActual = vidaMax,
             vidaExtra = 0,
             ac = ac,
-            stats = List(6) { 10 },
+            stats = stats,
             skills = emptyList(),
             spells = emptyList(),
         )
